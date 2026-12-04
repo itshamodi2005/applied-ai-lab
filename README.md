@@ -64,7 +64,17 @@ A fixed final 84-day test window with 12 weekly forecast origins compares Ridge 
 python bike_benchmark.py --download
 ```
 
-[Benchmark workflow](https://github.com/itshamodi2005/applied-ai-lab/actions/workflows/bike-benchmark.yml). Results will be reported only after successful execution.
+[Benchmark workflow](https://github.com/itshamodi2005/applied-ai-lab/actions/workflows/bike-benchmark.yml). [Verified benchmark run (2026-12-04)](https://github.com/itshamodi2005/applied-ai-lab/actions/runs/47402484426), commit `24068b7`.
+
+| Model | MAE (rentals/day) |
+| --- | ---: |
+| Last observation | 1,484.67 |
+| Seasonal naive | 1,479.82 |
+| Ridge regression | 1,087.09 |
+
+Ridge reduced mean absolute error by 26.5% relative to the seasonal-naive baseline on the fixed 84-day test window (2012-10-09 through 2012-12-31). Ridge outperformed seasonal naive in nine of twelve weeks, not all weeks. The result is limited to this series and test period. No future generalization or business savings are established.
+
+Archive SHA-256: `b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401`.
 
 **Attribution:** Fanaee-T, H. (2013). *Bike Sharing* [Dataset]. UCI Machine Learning Repository. [DOI: 10.24432/C5W894](https://doi.org/10.24432/C5W894), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original archive is downloaded on demand; metrics are derived from it.
 

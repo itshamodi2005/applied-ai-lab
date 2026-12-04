@@ -1,5 +1,10 @@
 # Applied AI Lab
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://mohamad-applied-ai-lab.streamlit.app/)
+[![Tests](https://github.com/itshamodi2005/applied-ai-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/itshamodi2005/applied-ai-lab/actions/workflows/tests.yml)
+
+**[Try the interactive application](https://mohamad-applied-ai-lab.streamlit.app/)**. The free host may take a moment to wake up.
+
 Two educational business AI prototypes built with Python, scikit-learn and Streamlit. The portfolio explores two common business problems using fictional or synthetic data, not real customer records.
 
 ## Projects
@@ -44,6 +49,10 @@ python -m streamlit run app.py
 - Ridge model uses only past observations and recursive predictions, with a seasonal-naive baseline.
 - MAE reports the average absolute forecast error in units. A lower value is better.
 - No real inventory conclusions should be drawn from synthetic data.
+
+## Example results
+
+On the fictional held-out ticket set, macro F1 was 0.91 (11 of 12 correct). On the synthetic demand series with seed 42, Ridge MAE was 3.87 units versus 4.54 for the seasonal-naive baseline (about 14.8% lower error). These are illustrative demo results, not production benchmarks.
 
 ## Tests
 

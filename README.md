@@ -54,6 +54,20 @@ python -m streamlit run app.py
 
 On the fictional held-out ticket set, macro F1 was 0.91 (11 of 12 correct). On the synthetic demand series with seed 42, Ridge MAE was 3.87 units versus 4.54 for the seasonal-naive baseline (about 14.8% lower error). These are illustrative demo results, not production benchmarks.
 
+## Separate observed-demand benchmark
+
+The additional experiment tests the forecasting method on observed daily bicycle rentals from Capital Bikeshare in 2011–2012 (731 days). This is mobility demand, not retail product sales. The public demo still uses synthetic retail data.
+
+A fixed final 84-day test window with 12 weekly forecast origins compares Ridge regression, a weekly seasonal-naive forecast and a last-observation baseline. Models are refitted using only past daily total counts, with recursive predictions within each seven-day horizon. Component counts (casual and registered) and future weather are excluded. Reported MAE is in rentals per day. The method is not guaranteed to beat baselines.
+
+```bash
+python bike_benchmark.py --download
+```
+
+[Benchmark workflow](https://github.com/itshamodi2005/applied-ai-lab/actions/workflows/bike-benchmark.yml). Results will be reported only after successful execution.
+
+**Attribution:** Fanaee-T, H. (2013). *Bike Sharing* [Dataset]. UCI Machine Learning Repository. [DOI: 10.24432/C5W894](https://doi.org/10.24432/C5W894), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original archive is downloaded on demand; metrics are derived from it.
+
 ## Tests
 
 ```bash
@@ -74,4 +88,4 @@ requirements.txt       Runtime dependencies
 
 ## Learning notes
 
-These are AI-assisted learning prototypes for an Applied AI student portfolio. Next steps: validate with suitable public datasets, assess model robustness and document deployment. Existing introductory Python exercises are retained separately in the repository root.
+These are AI-assisted learning prototypes for an Applied AI student portfolio. Next steps: further independent validation of ticket routing, seasonal robustness and deployment documentation. Existing introductory Python exercises are retained separately in the repository root.

@@ -1,1 +1,6 @@
-test.py
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.streamlit/secrets.toml
+.env

@@ -16,8 +16,8 @@ Both prototypes are available in a single interactive Streamlit application.
 Requires Python 3.10+.
 
 ```bash
-git clone https://github.com/itshamodi2005/code-dojo.git
-cd code-dojo
+git clone https://github.com/itshamodi2005/applied-ai-lab.git
+cd applied-ai-lab
 python -m venv .venv
 ```
 
